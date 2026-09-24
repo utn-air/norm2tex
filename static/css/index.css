@@ -80,4 +80,5 @@ main > .section:not(.gray-section):not(#bibtex) { background: var(--wash); borde
 main > .section.video-section { background: #fff; }
 main > .section:nth-of-type(1) { background: #fff !important; }
 main > .section:nth-of-type(2) { background: var(--wash); border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; }
+main > .section#bibtex { background: var(--wash); border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; }
 @media (max-width: 760px) { .two-column, .abstract-grid, .method-intro { grid-template-columns: 1fr; gap: 1.2rem; } .three-column { grid-template-columns: 1fr; } .material-gallery { grid-template-columns: repeat(2, 1fr); } .material-gallery img { height: 160px; } .policy-video-grid { grid-template-columns: 92px repeat(3, minmax(0, 1fr)); gap: .4rem; } .video-placeholder { min-height: 105px; } .policy-label, .grid-label { font-size: .65rem; } }
