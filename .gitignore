@@ -17,6 +17,16 @@ models/
 !box.obj
 .venv
 build/
+!imgs/fig1.png
+!examples/normal_xml/taxim_common.xml
+!examples/normal_xml/touch_playground_rot.xml
+!examples/normal_xml/assets/digit_gripper/digit_stub_full_0.obj
+!examples/normal_xml/assets/digit_gripper/digit_stub_full_1.obj
+!examples/normal_xml/assets/target_objs/box_uv.obj
+!examples/normal_xml/assets/target_objs/box_fabric_color.png
+!examples/normal_xml/assets/target_objs/box_fabric_normal.png
+!examples/normal_xml/assets/target_objs/box_wood_color.png
+!examples/normal_xml/assets/target_objs/box_wood_normal.png
 !box_smooth.obj
 !box_Wood_woodtest_color.png
 !box_Wood_woodtest_normal.png
