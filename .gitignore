@@ -27,6 +27,8 @@ build/
 !examples/normal_xml/assets/target_objs/box_fabric_normal.png
 !examples/normal_xml/assets/target_objs/box_wood_color.png
 !examples/normal_xml/assets/target_objs/box_wood_normal.png
+!TaximSampler/mj_files/base_obj/plane.obj
+!TaximSampler/taxim_files/rl_bg_set_n2t.npz
 !box_smooth.obj
 !box_Wood_woodtest_color.png
 !box_Wood_woodtest_normal.png
