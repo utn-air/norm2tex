@@ -1,0 +1,10 @@
+numpy>=1.18.5
+opencv-python>=3.4.2.17
+trimesh>=4.8.3
+numba
+# for the model
+torch==2.11
+torchvision
+wandb
+tqdm
+matplotlib

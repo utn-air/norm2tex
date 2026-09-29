@@ -1,0 +1,12 @@
+{
+  "material": "RockNew",
+  "parameters": {
+    "Scale": 2,
+    "Rock Detail": 0.5,
+    "Noise Scale": 2,
+    "Noise Detail": 16,
+    "Roughness": 0.5,
+    "Detail Bump Strength": 0.25,
+    "Noise Bump Strength": 0.6
+  }
+}

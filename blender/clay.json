@@ -1,0 +1,12 @@
+{
+  "material": "Clay",
+  "parameters": {
+    "Scale": 1.0,
+    "ColorA": "#654C1BFF",
+    "ColorB": "#875932FF",
+    "CracksProminence": 1.0,
+    "CracksBumpStrength": 0.333,
+    "NoiseBumpStrength": 0.2,
+    "NoiseRoughness": 0.483
+  }
+}

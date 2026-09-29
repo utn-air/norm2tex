@@ -1,0 +1,25 @@
+{
+  "material": "Wood",
+  "parameters": {
+    "Scale": 1.0,
+    "ColorA": "#D39469FF",
+    "ColorB": "#6C402CFF",
+    "NoiseScaleA": 3.5,
+    "NoiseScaleB": 2.5,
+    "VoronoiA": 7.0,
+    "VoronoiB": 6.0,
+    "NoiseDetail": 15.0,
+    "VoronoiDetailA": 0.0,
+    "VoronoiDetailB": 0.0,
+    "KnotScale": 16.3,
+    "KnotDarkness": 1.0,
+    "Roughness": 1.0,
+    "NoiseBumpStrength": 0.01,
+    "KnotBumpStrength": 0.1,
+    "WoodBumpStrength": 0.2,
+    "YRotation": 0.0,
+    "XScale": 5.2,
+    "Seed": 0,
+    "GrainLacunarity": 2.0
+  }
+}

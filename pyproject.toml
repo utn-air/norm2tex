@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "norm2tex"
+dynamic = ["version"]
+description = "A normal-to-depth conversion tool for enabling textures in tactile simulations."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Seongjin Bien", email = "seongjin.bien@utn.de" },
+    { name = "Debora Oliveira Makowski", email = "debora.oliveira@utn.de"},
+
+]
+maintainers=[
+    { name = "Seongjin Bien", email = "seongjin.bien@utn.de"}
+]
+keywords = ["science","tactile","simulation","tactile sensors"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.18.5",
+    "opencv-python>=3.4.2.17",
+    "trimesh>=4.8.3",
+    "numba",
+    "click",
+    "matplotlib",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/tbd"
+
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = { attr = "norm2tex.__version__" }

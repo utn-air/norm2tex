@@ -1,0 +1,11 @@
+{
+  "material": "Rocky",
+  "parameters": {
+    "Scale": 0.5,
+    "Color": "#7C7C7CFF",
+    "VoronoiScale": 8.4,
+    "VoronoiRoughness": 0.75,
+    "NoiseScale": 5,
+    "NoiseBumpScale": 0.6
+  }
+}

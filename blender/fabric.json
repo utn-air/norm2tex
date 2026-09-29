@@ -1,0 +1,22 @@
+{
+  "material": "Fabric",
+  "parameters": {
+    "Scale": 0.2,
+    "ColorA": "#5A8CFFFF",
+    "ColorB": "#688FFFFF",
+    "Roughness": 1.0,
+    "SheenWeight": 1.0,
+    "SheenRoughness": 0.3,
+    "SheenTint": "#7495DFFF",
+    "WeaveBumpStrength": 0.4,
+    "NoiseBumpStrength": 0.4,
+    "ThreadCount": 1,
+    "ThreadNoise": 40,
+    "ThreadThickness": -0.65,
+    "Weave1Strength": 1.0,    
+    "Weave2Strength": 1.0,
+    "Weave3Strength": 1.0,
+    "Weave4Strength": 1.0,
+    "FabricBumpNoiseFactor": 0.5
+  }
+}

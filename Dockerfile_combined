@@ -1,0 +1,116 @@
+# Designed for installing everything from scratch, including data generation.
+# Requires TactoSampler, mujoco-taxim, norm2tex, and robot-control-stack to be in the same parent directory.
+# Move this dockerfile to that parent directory and run `docker build -t <image_name> -f Dockerfile_combined .`
+
+FROM lscr.io/linuxserver/blender:5.1.1
+
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+ARG CONDA_ENV=v2t
+ARG PYTHON_VERSION=3.11
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    CONDA_DIR=/opt/conda \
+    CONDA_DEFAULT_ENV=${CONDA_ENV} \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONUNBUFFERED=1 \
+    MUJOCO_GL=osmesa \
+    PYOPENGL_PLATFORM=osmesa \
+    QT_QPA_PLATFORM=offscreen \
+    XDG_RUNTIME_DIR=/tmp/runtime-root
+
+ENV PATH=${CONDA_DIR}/envs/${CONDA_ENV}/bin:${CONDA_DIR}/bin:${PATH} \
+    LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        bash \
+        build-essential \
+        ca-certificates \
+        cmake \
+        curl \
+        ffmpeg \
+        git \
+        libegl1 \
+        libgl1 \
+        libgles2 \
+        libglew2.2 \
+        libglfw3 \
+        libglib2.0-0 \
+        libglfw3-dev \
+        libglu1-mesa \
+        libglx-mesa0 \
+        libgomp1 \
+        libgtk2.0-dev \
+        liblz4-dev \
+        libosmesa6 \
+        libosmesa6-dev \
+        libpoco-dev \
+        libsm6 \
+        libspatialindex-dev \
+        liburdfdom-dev \
+        libx11-6 \
+        libxcursor1 \
+        libxext6 \
+        libxinerama1 \
+        libxi6 \
+        libxrandr2 \
+        libxrender1 \
+        libxxf86vm1 \
+        mesa-utils \
+        ninja-build \
+        patchelf \
+        pkg-config \
+        wget \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN test "$(uname -m)" = "x86_64" \
+    && curl -fsSL -o /tmp/miniforge.sh \
+        https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh \
+    && bash /tmp/miniforge.sh -b -p "${CONDA_DIR}" \
+    && rm /tmp/miniforge.sh \
+    && conda create -y -n "${CONDA_ENV}" "python=${PYTHON_VERSION}" pip setuptools wheel \
+    && conda clean -afy
+
+RUN printf '%s\n' \
+    "source ${CONDA_DIR}/etc/profile.d/conda.sh" \
+    "conda activate ${CONDA_ENV}" \
+    > /etc/profile.d/conda.sh \
+    && chmod 755 /etc/profile.d/conda.sh \
+    && printf '\nsource /etc/profile.d/conda.sh\n' >> /etc/bash.bashrc
+
+WORKDIR /workspaces
+
+COPY TactoSampler ./TactoSampler
+COPY mujoco-taxim ./mujoco-taxim
+COPY norm2tex ./norm2tex
+COPY robot-control-stack ./robot-control-stack
+
+RUN test -f ./norm2tex/LICENSE || touch ./norm2tex/LICENSE \
+    && python -m pip install --upgrade pip setuptools wheel \
+    && python -m pip install \
+        ninja \
+        "setuptools>=45" \
+        "scikit-build-core>=0.3.3" \
+        "mujoco==3.10.0" \
+        "pin==3.7.0" \
+        pybind11 \
+        cmake \
+    && python -m pip install \
+        -r ./TactoSampler/requirements.txt \
+        -r ./mujoco-taxim/requirements.txt \
+        -r ./norm2tex/requirements.txt \
+    && python -m pip install --no-build-isolation \
+        -e ./robot-control-stack \
+    && python -m pip install \
+        -e ./norm2tex \
+        -e ./mujoco-taxim \
+        -e ./TactoSampler \
+        -e ./norm2tex/rcs_sb3 \
+    && python -m pip install omegaconf \
+    && python -m pip install --no-deps \
+        -e ./robot-control-stack/extensions/rcs_taxim \
+    && mkdir -p "${XDG_RUNTIME_DIR}" \
+    && chmod 700 "${XDG_RUNTIME_DIR}"
+
+CMD ["sleep", "infinity"]

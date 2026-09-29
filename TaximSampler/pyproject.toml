@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "TaximSampler"
+version = "0.1.0"
+description = "MuJoCo sampling entry point used by norm2tex material baking workflows"
+requires-python = ">=3.11"
+dependencies = [
+    "mujoco>=3.3.5",
+    "numpy",
+    "trimesh",
+    "webdataset",
+    "tqdm",
+    "mujoco-taxim",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,16 @@
+<mujoco model="green_cube">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+
+  <option cone="elliptic" impratio="15"/>
+  <asset>
+    <mesh name="box_mesh" file="box.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="box_body">
+        <geom type="mesh" mesh="box_mesh" rgba="0 0.984 0.373 1" name="box_geom" friction="1 0.3 0.1" density="50" group="1" />
+        <joint type="free" name="box_joint" />
+    </body>
+  </worldbody>
+
+</mujoco>

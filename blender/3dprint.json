@@ -1,0 +1,9 @@
+{
+  "material": "3DPrint",
+  "parameters": {
+    "Color": "#000AE7FF",
+    "FilamentThickness": 0.1,
+    "BumpStrength": 0.2,
+    "Distortion": 0.0
+  }
+}

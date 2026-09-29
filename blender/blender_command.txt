@@ -1,0 +1,8 @@
+blender --background --python ${V2T}/norm2tex/blender/bake_procedural_material.py -- \
+    --obj ${V2T}/mujoco-taxim/examples/mujoco/normal_xml/assets/target_objs/golf_small.obj \
+    --blend ${V2T}/norm2tex/blender/woodProjection.blend \
+    --material-config ${V2T}/norm2tex/blender/fabric.json \
+    --output-dir ${V2T}/mujoco-taxim/examples/mujoco/normal_xml/assets/target_objs \
+    --uv-angle-limit 66 \
+    --samples 128 \
+    --image-size 2048
